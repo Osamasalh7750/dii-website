@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="36 16 168 118" width="168" height="118">
+  <defs>
+    <linearGradient id="g2_w" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E7ECF2"/>
+    </linearGradient>
+    <linearGradient id="g2_gw" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D9BC89"/>
+      <stop offset="100%" stop-color="#C5A46D"/>
+    </linearGradient>
+    <mask id="m2_cut_w">
+      <rect x="0" y="0" width="240" height="150" fill="white"/>
+      <path d="M 86 75 C 108 57, 145 57, 185 75" fill="none" stroke="black" stroke-width="11" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <path d="M 44 36 L 44 22 L 62 22" fill="none" stroke="#C5A46D" stroke-width="2.2"/>
+  <path d="M 196 114 L 196 128 L 178 128" fill="none" stroke="#C5A46D" stroke-width="2.2"/>
+  <g mask="url(#m2_cut_w)">
+    <rect x="56" y="34" width="11" height="82" fill="url(#g2_w)"/>
+    <path d="M 67 34 L 94 34 C 125 34, 140 52, 140 75 C 140 98, 125 116, 94 116 L 67 116 L 67 104 L 93 104 C 115 104, 127 92, 127 75 C 127 58, 115 46, 93 46 L 67 46 Z" fill="url(#g2_w)"/>
+    <rect x="152" y="34" width="11" height="82" fill="url(#g2_w)"/>
+    <rect x="174" y="34" width="11" height="82" fill="url(#g2_w)"/>
+  </g>
+  <path d="M 86 75 C 108 57, 145 57, 185 75" fill="none" stroke="url(#g2_gw)" stroke-width="4.8" stroke-linecap="round"/>
+  <circle cx="86" cy="75" r="4.6" fill="url(#g2_gw)"/>
+  <circle cx="185" cy="75" r="4.6" fill="url(#g2_gw)"/>
+</svg>

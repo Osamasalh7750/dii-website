@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 90" fill="none">
+  <!-- DII Institutional Emblem -->
+  <g transform="translate(10, 10)">
+    <rect x="0" y="0" width="70" height="70" rx="14" fill="#091E3A"/>
+    <rect x="1" y="1" width="68" height="68" rx="13" stroke="url(#goldGrad)" stroke-width="1.5" stroke-opacity="0.6"/>
+    <!-- Abstract Index Columns & Growth Geometric -->
+    <path d="M18 48L18 54C18 55.1 18.9 56 20 56H24C25.1 56 26 55.1 26 54V48C26 46.9 25.1 46 24 46H20C18.9 46 18 46.9 18 48Z" fill="#C5A880" fill-opacity="0.6"/>
+    <path d="M30 38L30 54C30 55.1 30.9 56 32 56H36C37.1 56 38 55.1 38 54V38C38 36.9 37.1 36 36 36H32C30.9 36 30 36.9 30 38Z" fill="#C5A880" fill-opacity="0.85"/>
+    <path d="M42 26L42 54C42 55.1 42.9 56 44 56H48C49.1 56 50 55.1 50 54V26C50 24.9 49.1 24 48 24H44C42.9 24 42 24.9 42 26Z" fill="url(#goldGrad)"/>
+    <!-- Dynamic Index Trend Vector -->
+    <path d="M18 36L32 24L44 14L54 20" stroke="url(#goldGrad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="54" cy="20" r="3" fill="#D4AF37"/>
+  </g>
+  
+  <!-- Brand Typography -->
+  <g class="brand-text">
+    <text x="96" y="38" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif" font-size="19" font-weight="800" letter-spacing="1.2" fill="#091E3A">
+      DIGITAL INVESTMENT INDEX
+    </text>
+    <text x="96" y="59" font-family="'IBM Plex Sans Arabic', 'Cairo', sans-serif" font-size="15" font-weight="600" fill="#718096" letter-spacing="0.5">
+      المؤشر الرقمي للاستثمار
+    </text>
+    <text x="96" y="75" font-family="'Plus Jakarta Sans', sans-serif" font-size="8" font-weight="700" letter-spacing="2.2" fill="#C5A880">
+      FINANCING SOLUTIONS • FINANCIAL INTELLIGENCE • STRATEGIC ADVISORY
+    </text>
+  </g>
+
+  <defs>
+    <linearGradient id="goldGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#A67C40"/>
+      <stop offset="50%" stop-color="#C5A880"/>
+      <stop offset="100%" stop-color="#E5C79E"/>
+    </linearGradient>
+  </defs>
+</svg>
