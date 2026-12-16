@@ -157,8 +157,8 @@
   }
 
 
-  var PH = {"riyadh": "assets/images/riyadh.jpg", "trading": "assets/images/trading.jpg", "calc": "assets/images/calc.jpg", "team": "assets/images/team.jpg", "sign": "assets/images/sign.jpg"};
-  var PMAP = {"index.html": "riyadh", "about.html": "team", "solutions.html": "trading", "advisory.html": "calc", "who-we-serve.html": "team", "how-we-work.html": "calc", "insights.html": "trading", "contact.html": "sign", "legal.html": "riyadh", "terms.html": "riyadh", "privacy.html": "riyadh", "disclosures.html": "riyadh"};
+  var PH = {"riyadh": "assets/images/riyadh.jpg", "trading": "assets/images/trading.jpg", "calc": "assets/images/calc.jpg", "team": "assets/images/team.jpg", "sign": "assets/images/sign.jpg", "atrium": "assets/images/about-atrium.jpg", "boardroom": "assets/images/advisory-boardroom.jpg", "process": "assets/images/process-strategy.jpg", "arch": "assets/images/solutions-architecture.jpg", "hero": "assets/images/hero-riyadh.jpg"};
+  var PMAP = {"index.html": "riyadh", "about.html": "atrium", "solutions.html": "trading", "advisory.html": "boardroom", "who-we-serve.html": "sign", "how-we-work.html": "process", "insights.html": "calc", "contact.html": "hero"};
   function photo(name) { return "url('" + PH[name] + "')"; }
   function addPhoto(host, name) {
     if (!host || host.querySelector(".hero-photo")) return;
@@ -169,7 +169,7 @@
   }
 
   var CATPH = {"corp": "https://images.unsplash.com/photo-1758518730037-a16581a040e8?auto=format&fit=crop&w=900&q=75", "trade": "https://images.unsplash.com/photo-1601897690942-bcacbad33e55?auto=format&fit=crop&w=900&q=75", "asset": "https://images.unsplash.com/photo-1599707254554-027aeb4deacd?auto=format&fit=crop&w=900&q=75", "restr": "https://images.unsplash.com/photo-1710492341412-8b3aee7e70a6?auto=format&fit=crop&w=900&q=75", "growth": "https://images.unsplash.com/photo-1501864626935-8f8452e07087?auto=format&fit=crop&w=900&q=75", "indiv": "https://images.unsplash.com/photo-1741156386380-0236c72eb6f9?auto=format&fit=crop&w=900&q=75"};
-  var PCPH = ["https://images.unsplash.com/photo-1758518730037-a16581a040e8?auto=format&fit=crop&w=900&q=75", "https://images.unsplash.com/photo-1753351052617-62818ffc9173?auto=format&fit=crop&w=900&q=75", "https://images.unsplash.com/photo-1741156386380-0236c72eb6f9?auto=format&fit=crop&w=900&q=75"];
+  var PCPH = {"home": ["https://images.unsplash.com/photo-1686771416282-3888ddaf249b?auto=format&fit=crop&w=900&q=75", "https://images.unsplash.com/photo-1753351052617-62818ffc9173?auto=format&fit=crop&w=900&q=75", "https://images.unsplash.com/photo-1622151834677-70f982c9adef?auto=format&fit=crop&w=900&q=75"], "who": ["https://images.unsplash.com/photo-1758520144427-ddb02ac74e9d?auto=format&fit=crop&w=900&q=75", "https://images.unsplash.com/photo-1753164597612-5e71b83fda91?auto=format&fit=crop&w=900&q=75", "https://images.unsplash.com/photo-1536300099515-6c61b290b654?auto=format&fit=crop&w=900&q=75"]};
   function cardPhoto(url) {
     var d = document.createElement("div");
     d.className = "card__photo"; d.setAttribute("aria-hidden", "true");
@@ -181,9 +181,8 @@
     var page = (location.pathname.split("/").pop() || "index.html").toLowerCase();
     var map = { "about.html": "ledger", "solutions.html": "growth", "advisory.html": "candles", "who-we-serve.html": "bank", "how-we-work.html": "growth", "insights.html": "candles", "contact.html": "ledger" };
 
-    var pk = PMAP[page] || "riyadh";
-    addPhoto(document.querySelector(".hero"), pk);
-    addPhoto(document.querySelector(".page-hero"), pk);
+    var pk = PMAP[page];
+    if (pk) { addPhoto(document.querySelector(".hero"), pk); addPhoto(document.querySelector(".page-hero"), pk); }
     document.querySelectorAll("[data-photo]").forEach(function (f) { f.style.setProperty("--photo", photo(f.getAttribute("data-photo"))); });
 
     var hero = document.querySelector(".hero");
@@ -216,8 +215,8 @@
       var u = CATPH[c.getAttribute("data-cat")];
       if (u && !c.querySelector(".card__photo")) c.insertBefore(cardPhoto(u), c.firstChild);
     });
-    document.querySelectorAll(".paths3 .pcard, .grid-3 .pcard").forEach(function (c, i) {
-      var u = PCPH[i % 3];
+    document.querySelectorAll(".pcard").forEach(function (c, i) {
+      var u = PCPH[page === "index.html" ? "home" : "who"][i % 3];
       if (!c.querySelector(".card__photo")) c.insertBefore(cardPhoto(u), c.firstChild);
     });
   }
