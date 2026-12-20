@@ -13,7 +13,8 @@
   const curtain = document.getElementById("curtain");
 
   // 1. Page Transition Curtain (entry reveal + exit on internal navigation)
-  if (curtain) {
+  if (curtain) { curtain.style.display = "none"; sessionStorage.removeItem("dii_nav"); }
+  if (false && curtain) {
     if (sessionStorage.getItem("dii_nav") === "1") {
       curtain.classList.add("is-entering");
       curtain.style.transition = "none";

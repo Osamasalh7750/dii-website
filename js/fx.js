@@ -76,8 +76,8 @@
     if (jr && !jr.classList.contains("rm")) {
       jr.classList.add("rm");
       var items2 = jr.querySelectorAll("li"), N = items2.length;
-      var X = [125, 375, 625, 875], Y = [150, 70, 135, 45];
-      var P = [[0, 205]].concat(X.map(function (x, i) { return [x, Y[i]]; }), [[1000, 8]]);
+      var X = [125, 375, 625, 875], Y = [45, 125, 60, 150];
+      var P = [[0, 8]].concat(X.map(function (x, i) { return [x, Y[i]]; }), [[1000, 205]]);
       var d = "M" + P[0][0] + " " + P[0][1];
       for (var k = 0; k < P.length - 1; k++) {
         var p0 = P[k - 1] || P[k], p1 = P[k], p2 = P[k + 1], p3 = P[k + 2] || p2;
@@ -90,19 +90,11 @@
       var trail = svg.querySelector(".rm__trail"), L = trail.getTotalLength();
       trail.style.strokeDasharray = L; trail.style.strokeDashoffset = L;
       items2.forEach(function (li, i) { li.style.insetInlineStart = (X[i] / 10) + "%"; li.style.top = Y[i] + "px"; });
-      var ship = document.createElement("div"); ship.className = "rm__ship"; ship.setAttribute("aria-hidden", "true");
-      ship.innerHTML = '<svg viewBox="0 0 24 24"><path d="M3 11.5L21 3l-6.5 18-3.2-7.3z" fill="#E4CD9F" stroke="#0A1322" stroke-width="1.4" stroke-linejoin="round"/></svg>';
-      jr.appendChild(ship);
       var rtl = function () { return document.documentElement.getAttribute("dir") === "rtl"; };
       var cur = 0, tgt = 0, raf = 0;
       function target() { var r = jr.getBoundingClientRect(), vh = window.innerHeight; tgt = Math.max(0, Math.min(1, (vh * 0.88 - r.top) / (vh * 0.5))); if (!raf) raf = requestAnimationFrame(step); }
       function step() {
         raf = 0; cur += (tgt - cur) * 0.12; if (Math.abs(tgt - cur) < 0.001) cur = tgt;
-        var w = jr.clientWidth, pt = trail.getPointAtLength(L * cur), pt2 = trail.getPointAtLength(Math.min(L, L * cur + 2));
-        var dx = (pt2.x - pt.x) * w / 1000, dy = pt2.y - pt.y, ang = Math.atan2(dy, rtl() ? -dx : dx) * 180 / Math.PI;
-        var px = rtl() ? w - pt.x * w / 1000 : pt.x * w / 1000;
-        ship.style.transform = "translate(" + px + "px," + pt.y + "px) rotate(" + ang + "deg)";
-        ship.style.opacity = cur > 0.005 ? 1 : 0;
         trail.style.strokeDashoffset = L * (1 - cur);
         items2.forEach(function (li, i) { li.classList.toggle("is-on", i === 0 ? cur > 0.02 : sectionPassed(i)); });
         if (cur !== tgt) raf = requestAnimationFrame(step);

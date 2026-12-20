@@ -1063,3 +1063,4 @@ html:not([dir="rtl"]) .cta-photo::after{background:linear-gradient(270deg,rgba(1
   .tl-card p,.tl-card__step{color:#fff}
   .brand__w{filter:drop-shadow(0 1px 3px rgba(5,12,28,.95)) drop-shadow(0 0 8px rgba(5,12,28,.7))}
 }
+.curtain,#curtain{display:none!important}
