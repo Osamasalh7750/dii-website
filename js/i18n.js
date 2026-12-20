@@ -79,6 +79,7 @@
   const AR = {
     // Topbar & Uncluttered Navigation
     "nav.skip": "التخطي إلى المحتوى",
+    "nav.home": "الرئيسية",
     "nav.about": "عن المؤشر",
     "nav.services": "الخدمات",
     "nav.solutions": "الحلول التمويلية",
