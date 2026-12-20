@@ -169,6 +169,7 @@
   }
 
   var CATPH = {"corp": "https://images.unsplash.com/photo-1758518730037-a16581a040e8?auto=format&fit=crop&w=900&q=75", "trade": "https://images.unsplash.com/photo-1601897690942-bcacbad33e55?auto=format&fit=crop&w=900&q=75", "asset": "https://images.unsplash.com/photo-1599707254554-027aeb4deacd?auto=format&fit=crop&w=900&q=75", "restr": "https://images.unsplash.com/photo-1710492341412-8b3aee7e70a6?auto=format&fit=crop&w=900&q=75", "growth": "https://images.unsplash.com/photo-1501864626935-8f8452e07087?auto=format&fit=crop&w=900&q=75", "indiv": "https://images.unsplash.com/photo-1741156386380-0236c72eb6f9?auto=format&fit=crop&w=900&q=75"};
+  window.__DII_CATPH = CATPH;
   var PCPH = {"home": ["https://images.unsplash.com/photo-1686771416282-3888ddaf249b?auto=format&fit=crop&w=900&q=75", "https://images.unsplash.com/photo-1753351052617-62818ffc9173?auto=format&fit=crop&w=900&q=75", "https://images.unsplash.com/photo-1622151834677-70f982c9adef?auto=format&fit=crop&w=900&q=75"], "who": ["https://images.unsplash.com/photo-1758520144427-ddb02ac74e9d?auto=format&fit=crop&w=900&q=75", "https://images.unsplash.com/photo-1753164597612-5e71b83fda91?auto=format&fit=crop&w=900&q=75", "https://images.unsplash.com/photo-1536300099515-6c61b290b654?auto=format&fit=crop&w=900&q=75"]};
   function cardPhoto(url) {
     var d = document.createElement("div");
