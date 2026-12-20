@@ -1037,3 +1037,29 @@ html:not([dir="rtl"]) .cta-photo::after{background:linear-gradient(270deg,rgba(1
   .footer-logo{margin-inline:auto}
 }
 @media (max-width:700px){.page-hero .wrap::after{margin-inline:auto}}
+/* v9.8 — phones: text over photos must be easy to read */
+@media (max-width:700px){
+  .hero-photo::after,html:not([dir="rtl"]) .hero-photo::after{background:linear-gradient(180deg,rgba(10,19,34,.7) 0,rgba(10,19,34,.58) 16%,rgba(10,19,34,.62) 45%,rgba(10,19,34,.62) 72%,rgba(10,19,34,.3) 100%)!important}
+  .hero__lead,.page-hero__lead,.hero .label,.page-hero .label{color:#fff!important;font-weight:500}
+  .hero .label,.page-hero .label{color:#F3DDA8!important;font-weight:700}
+  .hero__title,.hero__lead,.page-hero__title,.page-hero__lead,.hero .label,.page-hero .label{text-shadow:0 1px 2px rgba(5,12,28,.95),0 2px 14px rgba(5,12,28,.9)}
+  .cta-photo::after,html:not([dir="rtl"]) .cta-photo::after{background:rgba(10,19,34,.7)}
+  .ctaband h2,.ctaband p,.ctaband .label{text-shadow:0 1px 2px rgba(5,12,28,.95),0 2px 14px rgba(5,12,28,.85)}
+  .ctaband p{color:#fff}
+  .sec-photo::after{background:rgba(10,19,34,.66)}
+  .footer{background:linear-gradient(180deg,rgba(10,19,34,.8) 0%,rgba(10,19,34,.7) 45%,rgba(10,19,34,.82) 100%),url("../assets/photos/footer.jpg") center 35%/cover no-repeat,#0A1322!important}
+  .footer,.footer a,.footer p,.footer li{color:#fff}
+  .footer__grid h4{color:#F3DDA8}
+  .footer .disclaimer{background:rgba(10,19,34,.6)!important}
+}
+/* v9.9 — phones: stacked solution rows, timeline cards and logo over photos */
+@media (max-width:900px){
+  .panels .solrow{background:linear-gradient(0deg,rgba(10,19,34,.86),rgba(10,19,34,.55)),var(--photo) center/cover no-repeat,#101C30!important;color:#fff}
+  .panels .solrow__t strong{color:#fff}
+  .panels .solrow__t em{color:rgba(255,255,255,.92)}
+  .panels .solrow .arr{color:#E4CD9F}
+  .tl-item{opacity:.85}.tl-item.is-visible{opacity:.92}.tl-item.is-current{opacity:1}
+  .tl-card{background:rgba(10,19,34,.62);border-color:rgba(255,255,255,.22)}
+  .tl-card p,.tl-card__step{color:#fff}
+  .brand__w{filter:drop-shadow(0 1px 3px rgba(5,12,28,.95)) drop-shadow(0 0 8px rgba(5,12,28,.7))}
+}
