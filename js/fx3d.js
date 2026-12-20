@@ -147,14 +147,6 @@
   }
 
   window.__dii3d = mount;
-  function init() {
-    var page = (location.pathname.split("/").pop() || "index.html").toLowerCase();
-    var kinds = { "index.html": "globe", "about.html": "globe", "solutions.html": "chart", "advisory.html": "chart", "who-we-serve.html": "globe", "how-we-work.html": "chart", "insights.html": "chart", "contact.html": "globe" };
-    document.querySelectorAll(".page-hero__art").forEach(function (a) { a.innerHTML = ""; a.style.width = "min(640px, 52%)"; a.style.display = "block"; mount(a, { kind: kinds[page] || "chart", seed: 11, zoom: 1.0, oy: 0.55 }, "fx3d--art"); });
-    var dark = document.querySelector(".sec--dark");
-    if (dark) mount(dark, { kind: "chart", seed: 5, zoom: 1.05, ox: 0.34, oy: 0.6 }, "fx3d--bg");
-    var cta = document.querySelector(".ctaband__in");
-    if (cta) mount(cta, { kind: page === "index.html" ? "globe" : "chart", seed: 3, zoom: 0.8, ox: 0.0, oy: 0.55 }, "fx3d--cta");
-  }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+  /* v9: photographic covers replace the 3D scenes; mount() stays available via window.__dii3d */
+  if (document.readyState === "loading") void 0; else void 0;
 })();

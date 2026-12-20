@@ -158,8 +158,8 @@
 
 
   var PH = {"riyadh": "assets/images/riyadh.jpg", "trading": "assets/images/trading.jpg", "calc": "assets/images/calc.jpg", "team": "assets/images/team.jpg", "sign": "assets/images/sign.jpg", "atrium": "assets/images/about-atrium.jpg", "boardroom": "assets/images/advisory-boardroom.jpg", "process": "assets/images/process-strategy.jpg", "arch": "assets/images/solutions-architecture.jpg", "hero": "assets/images/hero-riyadh.jpg"};
-  var PMAP = {"index.html": "riyadh", "about.html": "atrium", "solutions.html": "trading", "advisory.html": "boardroom", "who-we-serve.html": "sign", "how-we-work.html": "process", "insights.html": "calc", "contact.html": "hero"};
-  function photo(name) { return "url('" + PH[name] + "')"; }
+  var PMAP = {"index.html": "riyadh", "about.html": "assets/photos/bg/n22.jpg", "solutions.html": "assets/photos/bg/n20.jpg", "advisory.html": "assets/photos/bg/n17.jpg", "who-we-serve.html": "assets/photos/bg/n10.jpg", "how-we-work.html": "assets/photos/bg/n01.jpg", "insights.html": "assets/photos/bg/n16.jpg", "contact.html": "assets/photos/bg/n21.jpg", "legal.html": "assets/photos/bg/n18.jpg", "privacy.html": "assets/photos/bg/n11.jpg", "terms.html": "assets/photos/bg/n19.jpg", "disclosures.html": "assets/photos/bg/n05.jpg"};
+  function photo(name) { return "url('" + (PH[name] || name) + "')"; }
   function addPhoto(host, name) {
     if (!host || host.querySelector(".hero-photo")) return;
     var d = document.createElement("div");
@@ -168,9 +168,9 @@
     host.insertBefore(d, host.firstChild);
   }
 
-  var CATPH = {"corp": "https://images.unsplash.com/photo-1758518730037-a16581a040e8?auto=format&fit=crop&w=900&q=75", "trade": "https://images.unsplash.com/photo-1601897690942-bcacbad33e55?auto=format&fit=crop&w=900&q=75", "asset": "https://images.unsplash.com/photo-1599707254554-027aeb4deacd?auto=format&fit=crop&w=900&q=75", "restr": "https://images.unsplash.com/photo-1710492341412-8b3aee7e70a6?auto=format&fit=crop&w=900&q=75", "growth": "https://images.unsplash.com/photo-1501864626935-8f8452e07087?auto=format&fit=crop&w=900&q=75", "indiv": "https://images.unsplash.com/photo-1741156386380-0236c72eb6f9?auto=format&fit=crop&w=900&q=75"};
+  var CATPH = {"corp":"assets/photos/corp.jpg","trade":"assets/photos/trade.jpg","asset":"assets/photos/asset.jpg","restr":"assets/photos/restr.jpg","growth":"assets/photos/growth.jpg","indiv":"assets/photos/indiv.jpg"};
   window.__DII_CATPH = CATPH;
-  var PCPH = {"home": ["https://images.unsplash.com/photo-1686771416282-3888ddaf249b?auto=format&fit=crop&w=900&q=75", "https://images.unsplash.com/photo-1753351052617-62818ffc9173?auto=format&fit=crop&w=900&q=75", "https://images.unsplash.com/photo-1622151834677-70f982c9adef?auto=format&fit=crop&w=900&q=75"], "who": ["https://images.unsplash.com/photo-1758520144427-ddb02ac74e9d?auto=format&fit=crop&w=900&q=75", "https://images.unsplash.com/photo-1753164597612-5e71b83fda91?auto=format&fit=crop&w=900&q=75", "https://images.unsplash.com/photo-1536300099515-6c61b290b654?auto=format&fit=crop&w=900&q=75"]};
+  var PCPH = {"home":["assets/photos/corp.jpg","assets/photos/advisory.jpg","assets/photos/indiv.jpg"],"who":["assets/photos/corp.jpg","assets/photos/advisory.jpg","assets/photos/indiv.jpg"]};
   function cardPhoto(url) {
     var d = document.createElement("div");
     d.className = "card__photo"; d.setAttribute("aria-hidden", "true");
@@ -178,10 +178,35 @@
     return d;
   }
 
+
+  var CTAPH = {"index.html":["n03","50% 50%"],"solutions.html":["n04","50% 45%"],"about.html":["n12","50% 50%"],"advisory.html":["n08","50% 40%"],"contact.html":["n14","50% 50%"],"disclosures.html":["n13","50% 50%"],"how-we-work.html":["n06","50% 55%"],"insights.html":["n07","50% 50%"],"legal.html":["n15","50% 50%"],"privacy.html":["n09","50% 50%"],"terms.html":["n02","50% 50%"],"who-we-serve.html":["n03","50% 80%"]};
+  var SECPH = {"index.html":{".sec--dark":"n05",".sec--midnight":"n21"},"how-we-work.html":{".sec--midnight":"n11"}};
+  function bgLayer(cls, name, pos) {
+    var d = document.createElement("div");
+    d.className = cls; d.setAttribute("aria-hidden", "true");
+    d.style.backgroundImage = "url('assets/photos/bg/" + name + ".jpg')";
+    if (pos) d.style.backgroundPosition = pos;
+    return d;
+  }
+  var WM = ["n11","n01","n21","n10","n05","n16"];
+  function addBg(page) {
+    document.querySelectorAll(".sec--soft").forEach(function (el, i) {
+      if (!el.querySelector(".sec-wm")) el.insertBefore(bgLayer("sec-wm", WM[(i + page.length) % WM.length]), el.firstChild);
+    });
+    var c = CTAPH[page], band = document.querySelector(".ctaband__in");
+    if (c && band && !band.querySelector(".cta-photo")) band.insertBefore(bgLayer("cta-photo", c[0], c[1]), band.firstChild);
+    var m = SECPH[page] || {};
+    Object.keys(m).forEach(function (sel) {
+      var el = document.querySelector(sel);
+      if (el && !el.querySelector(".sec-photo")) { el.classList.add("has-photo"); el.insertBefore(bgLayer("sec-photo", m[sel]), el.firstChild); }
+    });
+  }
+
   function init() {
     var page = (location.pathname.split("/").pop() || "index.html").toLowerCase();
     var map = { "about.html": "ledger", "solutions.html": "growth", "advisory.html": "candles", "who-we-serve.html": "bank", "how-we-work.html": "growth", "insights.html": "candles", "contact.html": "ledger" };
 
+    addBg(page);
     var pk = PMAP[page];
     if (pk) { addPhoto(document.querySelector(".hero"), pk); addPhoto(document.querySelector(".page-hero"), pk); }
     document.querySelectorAll("[data-photo]").forEach(function (f) { f.style.setProperty("--photo", photo(f.getAttribute("data-photo"))); });
@@ -194,7 +219,7 @@
     }
 
     var ph = document.querySelector(".page-hero");
-    if (ph && !ph.querySelector(".page-hero__art")) {
+    if (ph && !pk && !ph.querySelector(".page-hero__art")) {
       var a = document.createElement("div");
       a.className = "page-hero__art"; a.setAttribute("aria-hidden", "true");
       a.innerHTML = ill[map[page] || "growth"]();

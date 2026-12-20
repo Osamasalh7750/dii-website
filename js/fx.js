@@ -118,7 +118,7 @@
       var CP = (window.__DII_CATPH) || {};
       cont.classList.add("panels"); cont.closest(".solidx").classList.add("panels-on");
       sr.forEach(function (a, i) {
-        var u = CP[CATS[i]]; if (u) a.style.setProperty("--photo", "url('" + u + "')");
+        var u = CP[CATS[i]]; if (u) a.style.setProperty("--photo", "url('" + new URL(u, document.baseURI).href + "')");
         a.addEventListener("mouseenter", function () { sr.forEach(function (o) { o.classList.remove("is-active"); }); a.classList.add("is-active"); });
         a.addEventListener("focus", function () { sr.forEach(function (o) { o.classList.remove("is-active"); }); a.classList.add("is-active"); });
       });
@@ -128,5 +128,46 @@
     /* 7. v6 on inner pages: page-hero wordmark + sector ticker before the footer */
     var ph = document.querySelector(".page-hero");
     if (ph && !ph.querySelector(".hero-word")) { var w2 = document.createElement("div"); w2.className = "hero-word"; w2.setAttribute("aria-hidden", "true"); w2.innerHTML = "<span>DII</span>"; ph.insertBefore(w2, ph.firstChild); }
+
+    /* 8. v8 motions: dark sections drop down like a curtain as they enter; headline mask-reveal is CSS */
+    var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var drops = [].slice.call(document.querySelectorAll(".sec--dark, .sec--midnight"));
+    if (drops.length && !reduce) {
+      var tk = false;
+      var run = function () {
+        tk = false; var vh = window.innerHeight;
+        drops.forEach(function (el) {
+          var r = el.getBoundingClientRect();
+          var p = Math.max(0, Math.min(1, (vh - r.top) / (vh * 0.7)));
+          if (el.previousElementSibling && /sec--(dark|midnight)/.test(el.previousElementSibling.className)) p = 1;
+          if (p >= 1) el.style.removeProperty("clip-path");
+          else el.style.setProperty("clip-path", "inset(0 0 " + ((1 - p) * 100) + "% 0 round 0 0 60px 60px)", "important");
+        });
+      };
+      window.addEventListener("scroll", function () { if (!tk) { tk = true; requestAnimationFrame(run); } }, { passive: true });
+      window.addEventListener("resize", run); run();
+    }
+
+    /* 9. soft blur patches behind text (graded ellipses, no hard box) */
+    var hosts = [].slice.call(document.querySelectorAll(".hero__in > div:first-child, .page-hero .wrap, .footer__grid > div, .panels .solrow__t"));
+    hosts.forEach(function (h) {
+      if (h.querySelector(":scope > .bl")) return;
+      h.classList.add("bl-host"); if (h.matches(".page-hero .wrap")) h.classList.add("bl-ph");
+      for (var k = 1; k <= 3; k++) { var b = document.createElement("span"); b.className = "bl bl" + k; b.setAttribute("aria-hidden", "true"); h.insertBefore(b, h.firstChild); }
+    });
+
+    /* 10. timeline track ends exactly at node 06 (no line below the last step) */
+    (function () {
+      var tl = document.getElementById("howTimeline"); if (!tl) return;
+      var tr = tl.querySelector(".timeline__track"); if (!tr) return;
+      function fit() {
+        var nodes = tl.querySelectorAll(".tl-node"); if (nodes.length < 2) return;
+        var t0 = tl.getBoundingClientRect().top, a = nodes[0].getBoundingClientRect(), z = nodes[nodes.length - 1].getBoundingClientRect();
+        var top = a.top + a.height / 2 - t0, bot = z.top + z.height / 2 - t0;
+        tr.style.top = top + "px"; tr.style.bottom = "auto"; tr.style.height = Math.max(0, bot - top) + "px";
+      }
+      fit(); window.addEventListener("load", fit); window.addEventListener("resize", fit); setTimeout(fit, 400);
+      if (window.ResizeObserver) new ResizeObserver(fit).observe(tl);
+    })();
   });
 })();
