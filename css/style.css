@@ -1020,3 +1020,20 @@ html:not([dir="rtl"]) .cta-photo::after{background:linear-gradient(270deg,rgba(1
 /* v9.3 — section photo stays fixed while the stage boxes scroll over it */
 .sec-photo{background-attachment:fixed}
 @media (hover:none),(max-width:900px){.sec-photo{background-attachment:scroll}}
+/* v9.4 — clear photos: no blur layers over images; legibility via text-shadow only */
+.bl,.bl-host>.bl{display:none!important}
+.footer .disclaimer{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(10,19,34,.4)!important}
+.hero__title,.hero__lead,.hero .label,.hero .eyebrow,.page-hero__title,.page-hero__lead,.page-hero .label,.page-hero .chips,.page-hero a:not(.btn),.footer__grid h4,.footer__grid p,.footer__grid li,.footer__grid a,.panels .solrow__t,.panels .solrow__t *{text-shadow:0 1px 3px rgba(5,12,28,.9),0 2px 18px rgba(5,12,28,.75)}
+.hero__title .em{background:none!important;-webkit-text-fill-color:#F3DDA8!important;color:#F3DDA8!important}
+@media (max-width:900px){.hero-photo::after,html:not([dir="rtl"]) .hero-photo::after{background:linear-gradient(180deg,rgba(10,19,34,.3),rgba(10,19,34,.42) 55%,rgba(10,19,34,.55))!important}}
+/* v9.5 — phones: centre the headline blocks */
+@media (max-width:700px){
+  .hero__in>div:first-child,.page-hero .wrap,.ctaband__in,.head,.footer__brand,.footer__bot{text-align:center}
+  .hero__title,.hero__lead,.page-hero__title,.page-hero__lead,.ctaband h2,.ctaband p{margin-inline:auto;text-align:center}
+  .hero__title{align-items:center}
+  .hero .label,.page-hero .label,.ctaband .label,.head .label{justify-content:center;margin-inline:auto}
+  .hero__cta,.ctaband__act,.page-hero .chips,.page-hero__chips,.chips{justify-content:center;align-items:stretch}
+  .page-hero .chips a,.page-hero__chips a{justify-content:center}
+  .footer-logo{margin-inline:auto}
+}
+@media (max-width:700px){.page-hero .wrap::after{margin-inline:auto}}
