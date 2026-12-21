@@ -79,6 +79,15 @@
   const AR = {
     // Topbar & Uncluttered Navigation
     "nav.skip": "التخطي إلى المحتوى",
+    "tabs.corp": "الشركات والعائلات",
+    "tabs.sme": "المنشآت الصغيرة والمتوسطة",
+    "tabs.ind": "الأفراد",
+    "tabs.sec": "القطاعات",
+    "tabs.legal": "الإطار القانوني",
+    "tabs.terms": "الشروط والأحكام",
+    "tabs.privacy": "سياسة الخصوصية",
+    "tabs.disc": "الإفصاحات",
+    "cnt.map": "الرياض، المملكة العربية السعودية",
     "nav.home": "الرئيسية",
     "nav.about": "عن المؤشر",
     "nav.services": "الخدمات",

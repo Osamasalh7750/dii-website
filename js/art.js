@@ -157,9 +157,13 @@
   }
 
 
+  /* RTL: use horizontally mirrored copies (*-rtl.jpg) of the photographs in Arabic */
+  var __RT = document.documentElement.dir === "rtl";
+  function mir(p) { return (__RT && /^assets\/(images|photos)\/[^\/]+\.jpg$/.test(p) && !/-rtl\.jpg$/.test(p)) ? p.replace(/\.jpg$/, "-rtl.jpg") : p; }
+  document.querySelectorAll('img[src^="assets/images/"],img[src^="assets/photos/"]').forEach(function (im) { var u = im.getAttribute("src"), m = mir(u); if (m !== u) im.setAttribute("src", m); });
   var PH = {"riyadh": "assets/images/riyadh.jpg", "trading": "assets/images/trading.jpg", "calc": "assets/images/calc.jpg", "team": "assets/images/team.jpg", "sign": "assets/images/sign.jpg", "atrium": "assets/images/about-atrium.jpg", "boardroom": "assets/images/advisory-boardroom.jpg", "process": "assets/images/process-strategy.jpg", "arch": "assets/images/solutions-architecture.jpg", "hero": "assets/images/hero-riyadh.jpg"};
   var PMAP = {"index.html": "riyadh", "about.html": "assets/photos/bg/n22.jpg", "solutions.html": "assets/photos/bg/n20.jpg", "advisory.html": "assets/photos/bg/n17.jpg", "who-we-serve.html": "assets/photos/bg/n10.jpg", "how-we-work.html": "assets/photos/bg/n01.jpg", "insights.html": "assets/photos/bg/n16.jpg", "contact.html": "assets/photos/bg/n21.jpg", "legal.html": "assets/photos/bg/n18.jpg", "privacy.html": "assets/photos/bg/n11.jpg", "terms.html": "assets/photos/bg/n19.jpg", "disclosures.html": "assets/photos/bg/n05.jpg"};
-  function photo(name) { return "url('" + (PH[name] || name) + "')"; }
+  function photo(name) { return "url('" + mir(PH[name] || name) + "')"; }
   function addPhoto(host, name) {
     if (!host || host.querySelector(".hero-photo")) return;
     var d = document.createElement("div");
@@ -169,8 +173,10 @@
   }
 
   var CATPH = {"corp":"assets/photos/corp.jpg","trade":"assets/photos/trade.jpg","asset":"assets/photos/asset.jpg","restr":"assets/photos/restr.jpg","growth":"assets/photos/growth.jpg","indiv":"assets/photos/indiv.jpg"};
+  Object.keys(CATPH).forEach(function (k) { CATPH[k] = mir(CATPH[k]); });
   window.__DII_CATPH = CATPH;
   var PCPH = {"home":["assets/photos/corp.jpg","assets/photos/advisory.jpg","assets/photos/indiv.jpg"],"who":["assets/photos/corp.jpg","assets/photos/advisory.jpg","assets/photos/indiv.jpg"]};
+  Object.keys(PCPH).forEach(function (k) { PCPH[k] = PCPH[k].map(mir); });
   function cardPhoto(url) {
     var d = document.createElement("div");
     d.className = "card__photo"; d.setAttribute("aria-hidden", "true");
@@ -188,9 +194,9 @@
     if (pos) d.style.backgroundPosition = pos;
     return d;
   }
-  var WM = ["n11","n01","n21","n10","n05","n16"];
+  var WM = ["n11","n01","n21","n10","n05","n16","n17","n20","n22","n18","n03","n12","n04","n08"];
   function addBg(page) {
-    document.querySelectorAll(".sec--soft").forEach(function (el, i) {
+    document.querySelectorAll(".sec:not(.sec--dark):not(.sec--midnight)").forEach(function (el, i) {
       if (!el.querySelector(".sec-wm")) el.insertBefore(bgLayer("sec-wm", WM[(i + page.length) % WM.length]), el.firstChild);
     });
     var c = CTAPH[page], band = document.querySelector(".ctaband__in");
